@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Address Matcher</title>
+   <script>
+    document.addEventListener("DOMContentLoaded", function () {
+        // Regular expression pattern for matching email addresses
+        var emailPattern = /\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}\b/;
+
+        // Sample text containing email addresses
+        var text = "Contact us at info@example.com or support@company.co";
+
+        // Using the pattern to create a matcher
+        var matcher = text.match(emailPattern);
+
+        // Displaying the matched email addresses
+        var resultContainer = document.getElementById("result");
+        resultContainer.textContent = "Matched email addresses: " + JSON.stringify(matcher);
+    });
+</script>
+</head>
+<body>
+    <h1>Email Address Matcher</h1>
+    <p>Saple text : "Contact us at info@example.com or support@company.co"</p>
+    <div id="result">
+
+    </div>
+</body>
+</html>

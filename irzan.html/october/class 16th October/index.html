@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> PRESTIGE Watches</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<style>  
+  /* ---------- Basics ---------- */
+:root {
+  --gold: #b08d57;
+  --dark: #0b0b0b;
+  --light: #f6f6f6;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body { font-family: 'Inter', sans-serif; color: #222; line-height: 1.5; }
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+button { font-family: inherit; cursor: pointer; }
+
+h1, h2, h3 { font-family: 'Cinzel', serif; text-transform: uppercase; }
+h2 { font-size: 1.3rem; margin-bottom: 25px; }
+.center { text-align: center; }
+
+.section { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
+
+/* ---------- Buttons ---------- */
+.btn-gold { background: var(--gold); color: #fff; border: none; padding: 12px 28px; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; display: inline-block; }
+.btn-dark { background: var(--dark); color: #fff; border: none; width: 100%; padding: 10px; font-size: 0.7rem; text-transform: uppercase; }
+.btn-outline { border: 1px solid #fff; color: #fff; padding: 6px 14px; font-size: 0.7rem; text-transform: uppercase; display: inline-block; margin-top: 10px; }
+
+/* ---------- Top bar ---------- */
+.topbar { background: var(--dark); color: #fff; font-size: 0.75rem; padding: 8px 5%; display: flex; justify-content: space-between; }
+
+/* ---------- Header ---------- */
+.header { display: flex; align-items: center; justify-content: space-between; padding: 12px 5%; }
+.logo { font-family: 'Cinzel', serif; font-size: 1.5rem; font-weight: 600; letter-spacing: 2px; line-height: 1; }
+.logo small { display: block; font-size: 0.55rem; letter-spacing: 5px; text-align: center; margin-top: 4px; }
+.logo.light { color: #fff; }
+
+.nav { display: flex; gap: 30px; font-size: 0.8rem; text-transform: uppercase; }
+.nav a.active { border-bottom: 2px solid var(--gold); padding-bottom: 4px; }
+.icons { display: flex; gap: 18px; font-size: 1.2rem; }
+.cart b { background: var(--gold); color: #fff; font-size: 0.6rem; padding: 1px 5px; border-radius: 50%; vertical-align: top; }
+.menu-btn { display: none; background: none; border: none; font-size: 1.6rem; }
+
+/* ---------- Hero ---------- */
+.hero { position: relative; background: var(--dark); color: #fff; min-height: 350px; overflow: hidden; }
+.hero-img { position: absolute; right: 0; top: 0; width: 65%; height: 100%; object-fit: cover; opacity: 0.8; }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, var(--dark) 35%, transparent 100%); }
+.hero-text { position: relative; z-index: 2; padding: 60px 5% 70px; max-width: 650px; }
+.hero h1 { font-size: 2.2rem; line-height: 1.2; }
+.hero h1 span { color: var(--gold); }
+.hero p { margin: 18px 0 25px; font-size: 0.95rem; }
+.badges { list-style: none; display: flex; gap: 25px; margin-top: 35px; font-size: 0.7rem; flex-wrap: wrap; }
+.dots { position: absolute; z-index: 2; bottom: 15px; left: 0; right: 0; text-align: center; }
+.dots button { background: none; border: none; color: #aaa; font-size: 0.8rem; margin: 0 8px; padding-bottom: 3px; }
+.dots button.on { color: #fff; border-bottom: 2px solid var(--gold); }
+/* Fade effect for the carousel */
+.hero-img { transition: opacity 0.5s ease; }
+.hero-img.fade { opacity: 0; }
+
+.hero h1, .hero p { transition: opacity 0.5s ease; }
+.hero h1.fade, .hero p.fade { opacity: 0; }
+
+.dots button { cursor: pointer; }
+
+
+
+/* ---------- Best sellers ---------- */
+.title-row { display: flex; justify-content: space-between; align-items: center; }
+.arrows button { width: 30px; height: 30px; border-radius: 50%; border: 1px solid #ddd; background: #fff; }
+.products { display: flex; gap: 20px; overflow-x: auto; scroll-behavior: smooth; padding-bottom: 10px; }
+.card { flex: 0 0 220px; background: #fff; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08); padding: 10px; }
+.card img { height: 200px; width: 100%; object-fit: cover; background: var(--light); margin-bottom: 10px; }
+.card h3 { font-family: 'Inter', sans-serif; text-transform: none; font-size: 0.85rem; }
+.stars { color: var(--gold); font-size: 0.8rem; }
+.stars small { color: #888; }
+.price { font-weight: 600; margin: 5px 0 10px; }
+
+/* ---------- Collections ---------- */
+.collections { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.collection { background: var(--dark); color: #fff; display: flex; justify-content: space-between; align-items: center; padding-left: 20px; min-height: 140px; overflow: hidden; }
+.collection h3 { font-size: 0.95rem; }
+.collection p { font-size: 0.75rem; color: #ccc; }
+.collection img { width: 50%; height: 140px; object-fit: cover; }
+
+/* ---------- Features strip ---------- */
+.features { background: var(--light); max-width: 1100px; margin: 0 auto; padding: 25px 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; font-size: 0.75rem; }
+.features div { display: flex; gap: 12px; align-items: center; font-size: 1.6rem; }
+.features p { font-size: 0.75rem; }
+
+/* ---------- Reviews ---------- */
+.reviews { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+.review { box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08); padding: 25px; font-size: 0.85rem; }
+.quote { font-size: 3rem; color: #ccc; line-height: 0.5; display: block; margin-bottom: 10px; }
+.person { display: flex; align-items: center; gap: 12px; margin-top: 20px; }
+.person img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+
+/* ---------- Newsletter ---------- */
+.newsletter { background: var(--dark); color: #fff; display: flex; align-items: center; justify-content: center; gap: 30px; padding: 25px 5%; flex-wrap: wrap; }
+.newsletter img { width: 180px; height: 80px; object-fit: cover; }
+.newsletter h2 { font-size: 1.1rem; margin-bottom: 5px; }
+.newsletter p { font-size: 0.8rem; color: #ccc; }
+.signup { display: flex; }
+.signup input { padding: 12px; width: 240px; background: transparent; border: 1px solid #555; color: #fff; }
+
+/* ---------- Footer ---------- */
+.footer { background: var(--dark); color: #ccc; padding: 40px 5% 15px; border-top: 1px solid #222; font-size: 0.8rem; }
+.footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 30px; }
+.footer h4 { color: #fff; text-transform: uppercase; font-size: 0.75rem; margin-bottom: 12px; }
+.footer-grid a { display: block; margin-bottom: 8px; }
+.footer-grid a.logo { margin-bottom: 15px; }
+.about { margin: 15px 0; }
+.pay { display: flex; flex-wrap: wrap; gap: 8px; }
+.pay span { background: #fff; color: #222; padding: 6px 10px; border-radius: 4px; font-size: 0.7rem; font-weight: 600; }
+.copy { text-align: center; margin-top: 30px; font-size: 0.7rem; }
+
+/* ---------- Tablet & Mobile ---------- */
+@media (max-width: 800px) {
+  .topbar-links { display: none; }
+  .menu-btn { display: block; }
+  .icons { display: none; }
+
+  .nav { display: none; position: absolute; top: 100px; left: 0; right: 0; background: #fff; flex-direction: column; gap: 0; z-index: 10; box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1); }
+  .nav.open { display: flex; }
+  .nav a { padding: 14px 5%; border-bottom: 1px solid #eee; }
+
+  .hero-img { width: 100%; opacity: 0.4; }
+  .hero::before { background: rgba(0, 0, 0, 0.5); }
+  .hero h1 { font-size: 1.7rem; }
+  .signup { width: 100%; }
+  .signup input { flex: 1; width: auto; }
+}
+
+</style>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <a href="#" class="logo">THE PRESTIGE<small>WATCHES</small></a>
+
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+
+    <nav class="nav" id="nav">
+      <a href="#" class="active">Home</a>
+      <a href="#best-sellers">Shop ▾</a>
+      <a href="#collections">Collections ▾</a>
+      <a href="#footer">About Us</a>
+      <a href="#reviews">Blog</a>
+      <a href="#footer">Contact</a>
+    </nav>
+
+    <div class="icons">
+      <a href="#"> <span>🔍</span></a>
+      <a href="#"> <span>👤</span></a>
+       <a href="#"><span class="cart">🛒<b id="cartCount">0</b></span></a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+    <section class="hero">
+    <img class="hero-img" id="heroImg" src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=1200&q=80" alt="Black chronograph watch with steel bracelet on dark stone">
+    <div class="hero-text">
+      <h1 id="heroTitle">Built for time.<br><span>Made for you.</span></h1>
+      <p id="heroDesc">Premium craftsmanship. Timeless design.<br>Watches that define your every moment.</p>
+      <a href="#best-sellers" class="btn-gold">Shop Now</a>
+
+      <ul class="badges">
+        <li>Premium Quality<br>Watches</li>
+        <li>2 Year<br>Warranty</li>
+        <li>🚚 Free Shipping<br>On orders over $50</li>
+        <li>↩️ Easy Returns<br>30 Days Return</li>
+      </ul>
+    </div>
+    <div class="dots" id="dots">
+      <button class="on">01</button>
+      <button>02</button>
+      <button>03</button>
+    </div>
+  </section>
+
+  <!-- Best sellers -->
+  <section class="section" id="best-sellers">
+    <div class="title-row">
+      <h2>Best Sellers</h2>
+      <div class="arrows">
+        <button id="prev" aria-label="Previous">←</button>
+        <button id="next" aria-label="Next">→</button>
+      </div>
+    </div>
+
+    <div class="products" id="products">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=400&q=80" alt="Ocean Guard watch with blue dial and steel bracelet">
+        <h3>Ocean Guard</h3>
+        <p class="stars">★★★★★ <small>(128)</small></p>
+        <p class="price">$199.00</p>
+        <button class="btn-dark">Add to cart</button>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1547996160-81dfa63595aa?w=400&q=80" alt="Chrono Peak black chronograph watch with mesh strap">
+        <h3>Chrono Peak</h3>
+        <p class="stars">★★★★★ <small>(96)</small></p>
+        <p class="price">$179.00</p>
+        <button class="btn-dark">Add to cart</button>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?w=400&q=80" alt="Heritage Classic watch with green dial and steel bracelet">
+        <h3>Heritage Classic</h3>
+        <p class="stars">★★★★★ <small>(76)</small></p>
+        <p class="price">$189.00</p>
+        <button class="btn-dark">Add to cart</button>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1539874754764-5a96559165b0?w=400&q=80" alt="Regal Signature two-tone gold and steel watch with black dial">
+        <h3>Regal Signature</h3>
+        <p class="stars">★★★★★ <small>(64)</small></p>
+        <p class="price">$229.00</p>
+        <button class="btn-dark">Add to cart</button>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1508057198894-247b23fe5ade?w=400&q=80" alt="Urban Black watch with black dial and black leather strap">
+        <h3>Urban Black</h3>
+        <p class="stars">★★★★★ <small>(88)</small></p>
+        <p class="price">$159.00</p>
+        <button class="btn-dark">Add to cart</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Collections -->
+  <section class="section" id="collections">
+    <h2 class="center">Shop by Collection</h2>
+    <div class="collections">
+      <div class="collection">
+        <div><h3>Classic</h3><p>Timeless elegance</p><a href="#" class="btn-outline">Shop Now</a></div>
+        <img src="https://images.unsplash.com/photo-1533139502658-0198f920d8e8?w=400&q=80" alt="Classic watch with white dial and brown leather strap">
+      </div>
+      <div class="collection">
+        <div><h3>Chronograph</h3><p>Precision in every second</p><a href="#" class="btn-outline">Shop Now</a></div>
+        <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=400&q=80" alt="Chronograph watch with black dial">
+      </div>
+      <div class="collection">
+        <div><h3>Luxury</h3><p>Crafted for excellence</p><a href="#" class="btn-outline">Shop Now</a></div>
+        <img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=400&q=80" alt="Luxury watch with blue dial and steel bracelet">
+      </div>
+      <div class="collection">
+        <div><h3>Limited Edition</h3><p>Unique. Exclusive. Unmatched.</p><a href="#" class="btn-outline">Shop Now</a></div>
+        <img src="https://images.unsplash.com/photo-1508057198894-247b23fe5ade?w=400&q=80" alt="Limited edition watch with rose gold case and black dial">
+      </div>
+    </div>
+  </section>
+
+  <!-- Features strip -->
+  <section class="features">
+    <div>🚚 <p><b>FREE SHIPPING</b><br>On orders over $50</p></div>
+    <div>↩️ <p><b>30 DAY RETURNS</b><br>Hassle free returns</p></div>
+    <div>🛡️ <p><b>2 YEAR WARRANTY</b><br>On all watches</p></div>
+    <div>🔒 <p><b>SECURE PAYMENTS</b><br>100% secure checkout</p></div>
+  </section>
+
+  <!-- Reviews -->
+  <section class="section" id="reviews">
+    <h2 class="center">What Our Customers Say</h2>
+    <div class="reviews">
+      <div class="review">
+        <span class="quote">“</span>
+        <p>"Excellent quality and fast shipping! The watch looks even better in person."</p>
+        <div class="person">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQcJqmcGgpokiXTnyvy7vYAaxJ8Uyy0qXhsrMu3kTYZtg&s" alt="Portrait of Safwan R.">
+          <div><b>Safwan R.</b><br><span class="stars">★★★★★</span></div>
+        </div>
+      </div>
+      <div class="review">
+        <span class="quote">“</span>
+        <p>"Absolutely love my new watch. Great design and premium feel."</p>
+        <div class="person">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQcJqmcGgpokiXTnyvy7vYAaxJ8Uyy0qXhsrMu3kTYZtg&s" alt="Portrait of Aftab M.">
+          <div><b>Aftab M.</b><br><span class="stars">★★★★★</span></div>
+        </div>
+      </div>
+      <div class="review">
+        <span class="quote">“</span>
+        <p>"Best customer service and amazing watch collection. Highly recommended!"</p>
+        <div class="person">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQcJqmcGgpokiXTnyvy7vYAaxJ8Uyy0qXhsrMu3kTYZtg&s" alt="Portrait of Farooq R.">
+          <div><b>Farooq R.</b><br><span class="stars">★★★★★</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer" id="footer">
+    <div class="footer-grid">
+      <div>
+        <p class="about">THE PRESTIGE Watches – Where craftsmanship meets timeless design. Built for those who value every second.</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <a href="#">All Watches</a><a href="#">Best Sellers</a><a href="#">New Arrivals</a><a href="#">Sale</a>
+      </div>
+      <div>
+        <h4>Collections</h4>
+        <a href="#">Classic</a><a href="#">Chronograph</a><a href="#">Luxury</a><a href="#">Limited Edition</a>
+      </div>
+      <div>
+        <h4>Customer Service</h4>
+        <a href="#">Track Order</a><a href="#">Returns &amp; Exchanges</a><a href="#">Shipping Policy</a><a href="#">FAQ</a><a href="#">Contact Us</a>
+      </div>
+      <div>
+        <h4>Payment Methods</h4>
+        <div class="pay"><span>VISA</span><span>Mastercard</span><span>AMEX</span><span>PayPal</span><span>Apple Pay</span><span>G Pay</span></div>
+      </div>
+    </div>
+    <p class="copy">© 2024 THE PRESTIGE Watches. All Rights Reserved.</p>
+  </footer>
+
+  <script>  
+    // 1. Mobile menu: show / hide the nav
+const menuBtn = document.getElementById("menuBtn");
+const nav = document.getElementById("nav");
+
+menuBtn.addEventListener("click", function () {
+  nav.classList.toggle("open");
+});
+
+// 2. Hero carousel: autoplay + clickable 01 / 02 / 03
+const heroImg = document.getElementById("heroImg");
+const heroTitle = document.getElementById("heroTitle");
+const heroDesc = document.getElementById("heroDesc");
+const dots = document.querySelectorAll("#dots button");
+const hero = document.querySelector(".hero");
+
+// One object per slide: image, alt text, heading and paragraph
+const slides = [
+  {
+    img: "https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=1200&q=80",
+    alt: "Black chronograph watch with steel bracelet on dark stone",
+    title: "Built for time.<br><span>Made for you.</span>",
+    text: "Premium craftsmanship. Timeless design.<br>Watches that define your every moment."
+  },
+  {
+    img: "https://images.unsplash.com/photo-1547996160-81dfa63595aa?w=1200&q=80",
+    alt: "Classic wrist watch with leather strap",
+    title: "Classic style.<br><span>Modern edge.</span>",
+    text: "Leather, steel and sapphire glass.<br>Details that last a lifetime."
+  },
+  {
+    img: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=1200&q=80",
+    alt: "Minimal watch with white dial held in hand",
+    title: "Every second<br><span>matters.</span>",
+    text: "Find the watch that fits your story.<br>Limited pieces, unlimited character."
+  }
+];
+
+let current = 0;
+let timer;
+
+// Preload images so there is no blank flash when switching
+slides.forEach(function (slide) {
+  new Image().src = slide.img;
+});
+
+function showSlide(index) {
+  current = index;
+
+  // 1. Update the dots right away
+  dots.forEach(function (dot) { dot.classList.remove("on"); });
+  dots[index].classList.add("on");
+
+  // 2. Fade out
+  heroImg.classList.add("fade");
+  heroTitle.classList.add("fade");
+  heroDesc.classList.add("fade");
+
+  // 3. After the fade-out, swap content and fade back in
+  setTimeout(function () {
+    heroImg.src = slides[index].img;
+    heroImg.alt = slides[index].alt;
+    heroTitle.innerHTML = slides[index].title;
+    heroDesc.innerHTML = slides[index].text;
+
+    heroImg.classList.remove("fade");
+    heroTitle.classList.remove("fade");
+    heroDesc.classList.remove("fade");
+  }, 500);
+}
+
+function nextSlide() {
+  showSlide((current + 1) % slides.length);   // after the last slide, go back to 0
+}
+
+function startAutoPlay() {
+  clearInterval(timer);                        // never run two timers at once
+  timer = setInterval(nextSlide, 5000);        // every 5 seconds
+}
+
+// Click on 01 / 02 / 03
+dots.forEach(function (dot, index) {
+  dot.addEventListener("click", function () {
+    showSlide(index);
+    startAutoPlay();                           // restart the 5s countdown
+  });
+});
+
+// Pause while the mouse is over the hero
+hero.addEventListener("mouseenter", function () { clearInterval(timer); });
+hero.addEventListener("mouseleave", startAutoPlay);
+
+startAutoPlay();
+
+// 3. Best sellers arrows: scroll the product row
+const products = document.getElementById("products");
+
+document.getElementById("next").addEventListener("click", function () {
+  products.scrollBy(240, 0);
+});
+document.getElementById("prev").addEventListener("click", function () {
+  products.scrollBy(-240, 0);
+});
+
+// 4. Add to cart: increase the cart number
+const cartCount = document.getElementById("cartCount");
+let count = 0;
+
+document.querySelectorAll(".card .btn-dark").forEach(function (button) {
+  button.addEventListener("click", function () {
+    count++;
+    cartCount.textContent = count;
+  });
+});
+
+  </script>
+</body>
+</html>

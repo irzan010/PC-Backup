@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Class 2: Callbacks</title>
+</head>
+
+<body style="font-family: Arial; padding: 20px;">
+    <h2>Class 2: Callbacks & Asynchronous Simulation</h2>
+    <button onclick="runCode()">Start Process</button>
+    <pre id="output" style="background: #f4f4f4; padding: 15px; margin-top: 10px;"></pre>
+
+
+
+    <script>
+        function step1(callback) {
+            setTimeout(() => { callback("1. Connected to Database..."); }, 1000);
+        }
+        function step2(data, callback) {
+            setTimeout(() => { callback(data + "\n2. Fetched User Records..."); }, 1000);
+        }
+        function step3(data, callback) {
+            setTimeout(() => { callback(data + "\n3. Processing Complete!"); }, 1000);
+        }
+
+        function runCode() {
+            const out = document.getElementById("output");
+            out.textContent = "Processing started...";
+
+            // Callback Hell demonstration
+            step1((res1) => {
+                step2(res1, (res2) => {
+                    step3(res2, (res3) => {
+                        out.textContent = res3;
+                    });
+                });
+            });
+        }
+    </script>
+</body>
+</html>

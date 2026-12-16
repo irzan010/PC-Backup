@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<schoolSchedule>
+    <period time="08:00 - 08:35" type="class">Mathematics</period>
+    <period time="08:35 - 09:10" type="class">Physics</period>
+    <period time="09:10 - 09:45" type="class">Chemistry</period>
+    <period time="09:45 - 10:20" type="class">English</period>
+
+
+    <period time="10:20 - 10:40" type="break">Morning Tea Break</period>
+    
+    <period time="10:40 - 11:15" type="class">Computer Science</period>
+    <period time="11:15 - 11:50" type="class">Biology</period>
+    
+    <period time="11:50 - 12:30" type="break">Lunch Break</period>
+    
+    <period time="12:30 - 13:05" type="class">History</period>
+    <period time="13:05 - 13:40" type="class">Geography</period>
+</schoolSchedule>
+

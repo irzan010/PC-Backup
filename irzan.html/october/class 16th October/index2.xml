@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<student>
+    <key name="name">Ahmed</key>
+    <key name="age">21</key>
+    <key name="course">ADSE</key>
+    <key name="city">Karachi</key>
+    <key name="institute">Aptech</key>
+</student>
+
+
+

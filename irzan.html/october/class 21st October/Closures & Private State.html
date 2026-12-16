@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Class 1: Closures</title>
+</head>
+
+<body style="font-family: Arial; padding: 20px;">
+    <h2>Class 1: Closures & Private State</h2>
+    <button onclick="runCode()">Run Code</button>
+    <pre id="output" style="background: #f4f4f4; padding: 15px; margin-top: 10px;"></pre>
+
+    <script>
+        // Closure example: keeping data private
+        function createCounter() {
+
+            let count = 0; // Private variable
+            return {
+                increment: () => ++count,
+                decrement: () => --count,
+                getCount: () => count
+            };
+
+        }
+
+        function runCode() {
+
+            const counter = createCounter();
+            let res = "";
+            res += "Initial Count: " + counter.getCount() + "\n";
+            res += "After Increment: " + counter.increment() + "\n";
+            res += "After Increment: " + counter.increment() + "\n";
+            res += "After Decrement: " + counter.decrement() + "\n";
+
+            document.getElementById("output").textContent = res;
+        }
+    </script>
+    <script>
+
+        function createCounter() {
+            let count = 0; 
+            return {
+                incremenet: () => ++count,
+                decrement: () => --count,
+                getcount: () => count
+            };
+        }
+
+
+        function runCode(){
+            const counter =createCounter();
+            let res = "";
+            res += "Initial Count: " + counter.getCount() + "\n";
+            res += "After Increment:" + counter.increment() + "\n";
+            res += "After Increment:" + counter.increment() + "\n";
+            res += "After Increment:" + counter.decrement() + "\n";
+
+            document.getElementById("output").textContent = res;
+        }
+
+    </script>
+</body>
+
+</html>

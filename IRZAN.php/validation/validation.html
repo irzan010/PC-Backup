@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Login Form</title>
+  <script>
+    function validateForm() {
+      var firstName = document.forms["loginForm"]["firstName"].value;
+      var lastName = document.forms["loginForm"]["lastName"].value;
+      var email = document.forms["loginForm"]["email"].value;
+      var age = document.forms["loginForm"]["age"].value;
+
+      // Check if First Name is empty
+      if (firstName == "") {
+        alert("First Name is required");
+        return false;
+      }
+
+      // Check if Last Name is empty
+      if (lastName == "") {
+        alert("Last Name is required");
+        return false;
+      }
+
+      // Check if Email Address is empty
+      if (email == "") {
+        alert("Email Address is required");
+        return false;
+      }
+      // Check if Email Address contains @ symbol
+      if (!email.includes("@")) {
+        return false;
+      }
+
+      // Check if Age is empty or less than 18
+      if (age == "" || age < 18) {
+        alert("Age must be 18 or greater");
+        return false;
+      }

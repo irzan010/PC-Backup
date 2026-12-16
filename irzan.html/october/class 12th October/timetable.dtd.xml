@@ -1,0 +1,26 @@
+<!ELEMENT timetable (student, subjects, days)>
+
+<!ELEMENT student (name, class, room)>
+<!ELEMENT name (#PCDATA)>
+<!ELEMENT class (#PCDATA)>
+<!ELEMENT room (#PCDATA)>
+
+<!ELEMENT subjects (subject+)>
+<!ELEMENT subject (#PCDATA)>
+<!ATTLIST subject
+    id ID #REQUIRED
+>
+
+<!ELEMENT days (day+)>
+<!ELEMENT day (period+)>
+<!ATTLIST day
+    name CDATA #REQUIRED
+>
+
+<!ELEMENT period EMPTY>
+<!ATTLIST period
+    start   CDATA #REQUIRED
+    end     CDATA #REQUIRED
+    subject CDATA #REQUIRED
+    type    (class | break) "class"
+>
